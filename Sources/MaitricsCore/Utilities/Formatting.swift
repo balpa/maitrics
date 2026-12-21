@@ -2,7 +2,9 @@ import Foundation
 
 public enum Formatting {
     public static func tokens(_ count: Int) -> String {
-        if count >= 1_000_000 {
+        if count >= 1_000_000_000 {
+            return String(format: "%.1fB", Double(count) / 1_000_000_000.0)
+        } else if count >= 1_000_000 {
             let m = Double(count) / 1_000_000.0
             return m >= 10 ? String(format: "%.0fM", m) : String(format: "%.1fM", m)
         } else if count >= 1_000 {

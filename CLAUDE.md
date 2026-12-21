@@ -42,6 +42,7 @@ Scripts/create-dmg.sh 0.1.0
 - `MaitricsApp` — AppKit entry point (`NSApplication` + `AppDelegate`, no SwiftUI scene), creates StatusBarController
 - `StatusBarController` — Owns NSStatusItem + NSPopover, file watcher, refresh timer, usage alerts
 - `ClaudeDataManager` (`@Observable`) — Orchestrates all data parsing, async refresh on background thread
+- `UsageReport` — Totals, chart buckets and breakdown rows for one period, computed from session transcripts
 - `CostCalculator` — Estimates costs from token counts using configurable per-model pricing
 - `SessionDiscovery` — Scans `~/.claude/projects/` for sessions (index-based or JSONL fallback)
 - `FileWatcher` — DispatchSource-based monitoring of stats-cache.json with parent-dir fallback
