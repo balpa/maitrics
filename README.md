@@ -10,12 +10,11 @@ A native macOS menu bar app that displays your [Claude Code](https://docs.anthro
 - **Rate limits** — Real-time session (5h) and weekly (7d) usage with reset timers, per-model quotas
 - **Pace** — A marker for even usage on each limit bar, how far ahead or under pace you are, and when the limit runs out at the current rate
 - **Usage alerts** — Notifications when a limit passes the thresholds you pick (50–95%), and when a limit resets
-- **Usage summary** — Today and last 30 days, tokens and estimated cost
-- **Details on demand** — The popover opens compact; "Show details" adds the rest:
-  - **Model breakdown** — Token usage split by model family
-  - **Usage trend** — 24h (hourly), 7d, 30d and all-time charts for tokens or cost, with total, daily average and top model
-  - **Projects** — Cost and tokens per project for today, 7 or 30 days
-  - **Recent sessions** — Last 5 sessions with prompts, project names, branches, token counts, and costs
+- **Cost, Tokens and Limits tabs** — For the past 24 hours, 7, 30 or 90 days:
+  - **Trend** — Hourly or daily chart by model family, with exact values on hover
+  - **Totals** — Processed tokens, cached and uncached input, output, and cache savings
+  - **By type** — Input, cache read, cache write and output
+  - **Breakdown** — Tables by model, day or hour, and project, plus the last 5 sessions
 - **Accurate counting** — Each message counts once, and subagent (Task) transcripts are included
 - **Cost mode** — Input and output only, or API-equivalent cost with cache tokens
 - **Auto refresh** — Adaptive (every minute while Claude Code runs, every 10 minutes when idle) or a fixed 1–30 minute interval, plus refresh on wake
@@ -62,7 +61,7 @@ Scripts/create-dmg.sh
 
 Maitrics reads data from two sources:
 
-1. **Local files** — Parses `~/.claude/stats-cache.json` for historical usage and scans `~/.claude/projects/` for session JSONL files to compute live daily tokens
+1. **Local files** — Scans the session JSONL files in `~/.claude/projects/` for the last 90 days of usage. Claude Code deletes old transcripts, so the history can be shorter
 2. **Anthropic OAuth API** — Fetches real-time rate limit usage and profile data using the token stored by Claude Code CLI
 
 No additional login is required. Maitrics uses the same authentication that Claude Code CLI sets up.

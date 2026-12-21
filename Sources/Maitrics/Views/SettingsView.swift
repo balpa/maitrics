@@ -93,7 +93,7 @@ struct SettingsView: View {
 
     private var refreshSettings: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ChipPicker(options: RefreshMode.allCases, selection: $refreshMode, label: \.label)
+            SegmentedControl(title: "Refresh interval", options: RefreshMode.allCases, selection: $refreshMode, label: \.label)
                 .onChange(of: refreshMode) { _, mode in settings.refreshMode = mode }
             Text(refreshDescription)
                 .font(.system(size: 9))
@@ -132,7 +132,7 @@ struct SettingsView: View {
                                 .foregroundColor(selected ? .white : Color(white: 0.65))
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
-                                .background(selected ? Color.blue.opacity(0.6) : Color.white.opacity(0.06))
+                                .background(Color.white.opacity(selected ? 0.16 : 0.06))
                                 .cornerRadius(4)
                         }
                         .buttonStyle(.plain)
@@ -340,7 +340,7 @@ struct SwitchToggle: View {
     var body: some View {
         Button(action: { isOn.toggle() }) {
             RoundedRectangle(cornerRadius: 10)
-                .fill(isOn ? Color(red: 74/255, green: 222/255, blue: 128/255) : Color(white: 0.2))
+                .fill(isOn ? Theme.claude : Color(white: 0.2))
                 .frame(width: 36, height: 20)
                 .overlay(
                     Circle()

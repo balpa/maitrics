@@ -10,7 +10,6 @@ final class StatusBarController {
     private var eventMonitor: Any?
     private var refreshTimer: Timer?
     private var wakeObserver: NSObjectProtocol?
-    private let popoverState = PopoverState()
     let dataManager: ClaudeDataManager
     let settings: AppSettings
 
@@ -103,16 +102,15 @@ final class StatusBarController {
 
     private func setupPopover() {
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 400, height: 700)
+        popover.contentSize = NSSize(width: PopoverContentView.width, height: 700)
         popover.behavior = .transient
         popover.animates = true
         let hostingController = NSHostingController(
             rootView: PopoverContentView(
                 dataManager: dataManager,
                 settings: settings,
-                state: popoverState,
                 onHeightChange: { [weak self] height in
-                    self?.popover.contentSize = NSSize(width: 400, height: height)
+                    self?.popover.contentSize = NSSize(width: PopoverContentView.width, height: height)
                 }
             )
             .preferredColorScheme(.dark)
@@ -279,7 +277,6 @@ final class StatusBarController {
         if popover.isShown {
             closePopover()
         } else {
-            popoverState.showDetails = false
             dataManager.refresh()
             updateStatusText()
             if let button = statusItem.button {
